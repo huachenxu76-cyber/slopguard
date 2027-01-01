@@ -31,17 +31,11 @@
 ## ⚡ 快速上手
 
 ```bash
-git clone https://github.com/huachenxu76-cyber/slopguard.git
-cd slopguard && npm install && npm run build
+# 1. 无需克隆，直接一键体验 AI 垃圾代码 PR 拦截演示
+npx --allow-git=all --yes github:huachenxu76-cyber/slopguard --demo
 
-# 1. 一键体验内置 AI 垃圾代码 PR 拦截演示
-npm run demo
-
-# 2. 只扫描当前 Git 修改过的新增行（非常适合提交前自检）
-node dist/src/cli.js /path/to/repo --diff
-
-# 3. 扫描整个目录并输出代码清爽度评分 (Hygiene Score 0-100)
-node dist/src/cli.js /path/to/repo --fail-on medium
+# 2. 只扫描当前项目 Git 修改过的新增行（提交前自检神器）
+npx --allow-git=all --yes github:huachenxu76-cyber/slopguard . --diff
 ```
 
 ---

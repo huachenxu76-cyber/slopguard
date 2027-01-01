@@ -33,17 +33,11 @@ AI coding agents write code 10x faster — and generate **10x more subtle mainte
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/huachenxu76-cyber/slopguard.git
-cd slopguard && npm install && npm run build
-
-# 1. Run an instant showcase scan on a realistic AI-generated PR
-npm run demo
+# 1. Instant zero-clone showcase directly from GitHub
+npx --allow-git=all --yes github:huachenxu76-cyber/slopguard --demo
 
 # 2. Scan only your uncommitted / PR git diff lines!
-node dist/src/cli.js /path/to/repo --diff
-
-# 3. Scan an entire codebase and fail CI on high/medium slop
-node dist/src/cli.js /path/to/repo --fail-on medium
+npx --allow-git=all --yes github:huachenxu76-cyber/slopguard . --diff
 ```
 
 ### Example Terminal Output
