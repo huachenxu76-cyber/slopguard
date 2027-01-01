@@ -1,0 +1,60 @@
+{
+  "name": "slopguard",
+  "version": "1.0.0",
+  "description": "Zero-LLM static code linter & PR hygiene gatekeeper that catches AI-generated code slop (lazy placeholders, swallowed errors, hallucinated endpoints, narrative comment noise, and type-safety escapes).",
+  "type": "module",
+  "bin": {
+    "slopguard": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "SKILL.md",
+    "action.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "check:self": "node dist/src/cli.js src --fail-on medium",
+    "demo": "node dist/src/cli.js --demo"
+  },
+  "keywords": [
+    "ai-slop",
+    "linter",
+    "code-review",
+    "static-analysis",
+    "pull-request",
+    "claude-code",
+    "cursor",
+    "codex",
+    "code-quality",
+    "agent-skills"
+  ],
+  "author": "huachenxu76-cyber",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huachenxu76-cyber/slopguard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/huachenxu76-cyber/slopguard/issues"
+  },
+  "homepage": "https://github.com/huachenxu76-cyber/slopguard#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

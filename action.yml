@@ -1,0 +1,37 @@
+name: 'SlopGuard PR Hygiene Gatekeeper'
+description: 'Zero-LLM static code linter that catches AI-generated code slop (truncation placeholders, swallowed exceptions, type escapes, narrative noise) in pull requests.'
+author: 'huachenxu76-cyber'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  path:
+    description: 'Repository directory to scan'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity to fail CI (high, medium, low, none)'
+    required: false
+    default: 'high'
+  diff-base:
+    description: 'Optional git base ref to scan only changed lines in PRs'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Build & Run SlopGuard
+      shell: bash
+      run: |
+        npm --prefix "${{ github.action_path }}" ci --ignore-scripts
+        npm --prefix "${{ github.action_path }}" run build
+        if [ -n "${{ inputs.diff-base }}" ]; then
+          node "${{ github.action_path }}/dist/src/cli.js" "${{ inputs.path }}" --diff "${{ inputs.diff-base }}" --fail-on "${{ inputs.fail-on }}"
+        else
+          node "${{ github.action_path }}/dist/src/cli.js" "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
+        fi
